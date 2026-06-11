@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Hati */
+.heart{
+    position:absolute;
+    color:white;
+    animation:fall linear infinite;
+    opacity:.8;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-100vh);
+    }
+    100%{
+        transform:translateY(100vh);
+    }
+}
+
+/* Amplop */
+.envelope{
+    width:320px;
+    height:220px;
+    background:#ff4f81;
+    position:relative;
+    cursor:pointer;
+    border-radius:10px;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+    transition:.8s;
+}
+
+.envelope::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    width:0;
+    height:0;
+    border-left:160px solid transparent;
+    border-right:160px solid transparent;
+    border-top:120px solid #ff7eb3;
+    transform-origin:top;
+    transition:1s;
+}
+
+.text-open{
+    position:absolute;
+    width:100%;
+    text-align:center;
+    color:white;
+    top:140px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+/* Kartu */
+.card{
+    position:absolute;
+    width:90%;
+    max-width:450px;
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.3);
+    display:none;
+    animation:showCard 1.5s ease;
+}
+
+@keyframes showCard{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.card h1{
+    color:#ff4081;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#555;
+    line-height:1.8;
+    font-size:16px;
+}
+
+.cake{
+    font-size:80px;
+    animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+}
+
+.signature{
+    margin-top:20px;
+    color:#ff4081;
+    font-weight:bold;
+    font-size:18px;
+}
+
+.love{
+    margin-top:15px;
+    font-size:24px;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+@media(max-width:480px){
+    .card{
+        width:95%;
+        padding:25px;
+    }
+
+    .card p{
+        font-size:15px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="envelope" onclick="openLetter()" id="envelope">
+    <div class="text-open">💌 Klik Untuk Membuka 💌</div>
+</div>
+
+<div class="card" id="card">
+    <div class="cake">🎂</div>
+
+    <h1>Selamat Ulang Tahun Sayang ❤️</h1>
+
+    <p>
+        Hari ini adalah hari yang sangat spesial,
+        karena pada hari inilah lahir seseorang yang
+        paling berharga dalam hidupku.
+
+        <br><br>
+
+        Terima kasih karena selalu menemani setiap
+        langkahku, memberikan cinta, perhatian,
+        dan kebahagiaan yang tidak pernah habis.
+
+        <br><br>
+
+        Semoga di usia yang baru ini kamu selalu
+        diberikan kesehatan, kebahagiaan,
+        keberkahan, dan semua impianmu dapat
+        terwujud satu per satu.
+
+        <br><br>
+
+        Aku mungkin tidak sempurna,
+        tetapi aku berjanji akan selalu berusaha
+        menjadi suami terbaik untukmu.
+
+        <br><br>
+
+        Aku mencintaimu hari ini,
+        esok, dan selamanya ❤️
+    </p>
+
+    <div class="love">💖 💖 💖</div>
+
+    <div class="signature">
+        Dari Suamimu Tercinta
+    </div>
+</div>
+
+<script>
+
+// Hati berjatuhan
+for(let i=0;i<40;i++){
+    let heart=document.createElement('div');
+    heart.innerHTML='❤️';
+    heart.classList.add('heart');
+    heart.style.left=Math.random()*100+'vw';
+    heart.style.fontSize=(Math.random()*20+15)+'px';
+    heart.style.animationDuration=(Math.random()*6+5)+'s';
+    document.body.appendChild(heart);
+}
+
+// Buka surat
+function openLetter(){
+    document.getElementById('envelope').style.display='none';
+    document.getElementById('card').style.display='block';
+}
+</script>
+
+</body>
+</html>
